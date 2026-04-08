@@ -1,0 +1,88 @@
+@import url('https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=Space+Grotesk:wght@300;400;500;600&display=swap');
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --bg: #0A0A0A;
+  --bg-subtle: #111111;
+  --bg-elevated: #181818;
+  --border: #232323;
+  --text-primary: #FAFAF8;
+  --text-secondary: #888884;
+  --text-muted: #444440;
+  --accent-sand: #C4A882;
+  --accent-teal: #8BA5A0;
+  --accent-lilac: #B8A9C9;
+  --accent-glow: rgba(196, 168, 130, 0.15);
+  --font-serif: 'DM Serif Display', Georgia, serif;
+  --font-sans: 'Space Grotesk', system-ui, sans-serif;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  background: var(--bg);
+  color: var(--text-primary);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+body {
+  background: var(--bg);
+  min-height: 100vh;
+  overflow-x: hidden;
+}
+
+/* Scrollbar */
+::-webkit-scrollbar { width: 4px; }
+::-webkit-scrollbar-track { background: var(--bg); }
+::-webkit-scrollbar-thumb { background: var(--border); border-radius: 2px; }
+
+/* Bubble glow animation */
+@keyframes bubble-glow {
+  0%, 100% { filter: drop-shadow(0 0 4px var(--accent-glow)); }
+  50% { filter: drop-shadow(0 0 12px var(--accent-glow)); }
+}
+
+@keyframes bubble-pulse {
+  0%, 100% { stroke-dashoffset: 0; }
+  50% { stroke-dashoffset: 8; }
+}
+
+@keyframes marquee {
+  0% { transform: translateX(0); }
+  100% { transform: translateX(-50%); }
+}
+
+.animate-marquee {
+  animation: marquee 40s linear infinite;
+}
+
+/* Curve SVG styles */
+.curve-path {
+  fill: none;
+  stroke: var(--text-muted);
+  stroke-width: 1;
+}
+
+.curve-path-glow {
+  fill: none;
+  stroke: var(--accent-sand);
+  stroke-width: 0.5;
+  opacity: 0.3;
+}
+
+.bubble-rising {
+  animation: bubble-glow 3s ease-in-out infinite;
+}
+
+.bubble-hype {
+  stroke-dasharray: 4 4;
+  animation: bubble-pulse 2s linear infinite;
+}
